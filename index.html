@@ -138,8 +138,12 @@
 
   .log { width: min(100%, 46rem); margin-top: 2.5rem; text-align: left; }
   .log h2 { font-family: 'Anton', Impact, sans-serif; text-transform: uppercase; font-size: 1.6rem; letter-spacing: .05em; color: var(--orange); margin-bottom: .25rem; }
-  .log .hint { font-size: .8rem; opacity: .7; margin-bottom: 1rem; }
-  .log .hint a { color: var(--teal); }
+  .log .tagline { font-size: 1rem; font-weight: 600; color: #fff; margin-bottom: .85rem; }
+  .add-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .85rem; margin-bottom: 1.25rem; }
+  .add-btn { display: inline-block; padding: .6rem 1.1rem; border-radius: 999px; font-weight: 800; font-size: .9rem; color: var(--ink); text-decoration: none; background: linear-gradient(90deg, var(--orange), var(--pink)); box-shadow: 0 4px 18px rgba(255,61,139,.4); transition: transform .15s, box-shadow .15s; }
+  .add-btn:hover, .add-btn:focus-visible { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(255,61,139,.6); }
+  .add-btn:active { transform: translateY(0); }
+  .add-note { font-size: .75rem; color: rgba(255,255,255,.5); }
   .event { display: flex; flex-wrap: wrap; gap: 0 1rem; align-items: flex-start; background: rgba(13,2,33,.6); border-left: 3px solid var(--pink); border-radius: 10px; padding: .85rem 1rem; margin-bottom: .75rem; backdrop-filter: blur(6px); }
   .event .body { flex: 1; min-width: 0; }
   .event .title { font-weight: 800; font-size: 1.05rem; overflow-wrap: anywhere; }
@@ -178,7 +182,11 @@
 
   <section class="log">
     <h2>Moto news</h2>
-    <p class="hint">Big moments from the world of motorcycles. Meanwhile, Shayan is still bikeless. <a id="addLink" href="#" target="_blank" rel="noopener">+ Submit an event</a> (needs a GitHub account; shows up once approved)</p>
+    <p class="tagline">Big moments from the world, against Shayan's bikeless streak.</p>
+    <div class="add-row">
+      <a id="addLink" class="add-btn" href="#" target="_blank" rel="noopener">+ Submit an event</a>
+      <span class="add-note">Needs a GitHub account. Events show up once approved.</span>
+    </div>
     <div id="events"><p class="empty">Loading events…</p></div>
   </section>
 
@@ -255,8 +263,8 @@
 
   const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const since = d => {
-    const ms = Math.max(0, d - START);
-    return { days: Math.floor(ms / 86400000), hours: Math.floor(ms / 3600000) % 24 };
+    const diff = d - START, ms = Math.abs(diff);
+    return { before: diff < 0, days: Math.floor(ms / 86400000), hours: Math.floor(ms / 3600000) % 24 };
   };
 
   async function loadIssues() {
@@ -308,7 +316,7 @@
           <div class="when">${esc(when)}${e.by && e.by !== OWNER ? ' · posted by @' + esc(e.by) : ''}</div>
           ${e.details ? `<div class="details">${esc(e.details)}</div>` : ''}
         </div>
-        <div class="badge"><b>${t.days}d ${t.hours}h</b><span>Shayan bikeless</span></div>
+        <div class="badge"><b>${t.days}d ${t.hours}h</b><span>${t.before ? 'before GTA 6' : 'Shayan bikeless'}</span></div>
         ${pic}
       </div>`;
     }).join('');
