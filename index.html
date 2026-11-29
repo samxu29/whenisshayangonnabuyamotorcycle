@@ -263,8 +263,8 @@
 
   const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const since = d => {
-    const diff = d - START, ms = Math.abs(diff);
-    return { before: diff < 0, days: Math.floor(ms / 86400000), hours: Math.floor(ms / 3600000) % 24 };
+    const ms = Math.max(0, d - START);
+    return { days: Math.floor(ms / 86400000), hours: Math.floor(ms / 3600000) % 24 };
   };
 
   async function loadIssues() {
@@ -316,7 +316,7 @@
           <div class="when">${esc(when)}${e.by && e.by !== OWNER ? ' · posted by @' + esc(e.by) : ''}</div>
           ${e.details ? `<div class="details">${esc(e.details)}</div>` : ''}
         </div>
-        <div class="badge"><b>${t.days}d ${t.hours}h</b><span>${t.before ? 'before GTA 6' : 'Shayan bikeless'}</span></div>
+        <div class="badge"><b>${t.days}d ${t.hours}h</b><span>Shayan bikeless</span></div>
         ${pic}
       </div>`;
     }).join('');
