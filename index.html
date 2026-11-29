@@ -262,8 +262,10 @@
   $('addLink').href = `https://github.com/${OWNER}/${REPO}/issues/new?template=event.md`;
 
   const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // Event badges count Shayan's bikeless streak from the day he got his MSF.
+  const BIKELESS_SINCE = new Date('2026-05-24T12:00:00');
   const since = d => {
-    const ms = Math.max(0, d - START);
+    const ms = Math.max(0, d - BIKELESS_SINCE);
     return { days: Math.floor(ms / 86400000), hours: Math.floor(ms / 3600000) % 24 };
   };
 
