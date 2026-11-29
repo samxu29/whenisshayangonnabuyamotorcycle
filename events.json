@@ -1,0 +1,20 @@
+[
+  {
+    "date": "2026-11-23",
+    "title": "Uzi highsides at CMP",
+    "details": "Highside at Carolina Motorsports Park. The Yamaha came back wearing half the infield.",
+    "image": "images/uzi-cmp-highside.jpg"
+  },
+  {
+    "date": "2026-11-22T09:00:00-05:00",
+    "title": "Marc Márquez wins his 8th MotoGP title",
+    "details": "Clinched it at the Portuguese GP in Portimão with 8th place, after coming back from a 102-point deficit. Ties Giacomo Agostini's record for premier-class titles.",
+    "image": "images/marquez-8th-title.jpg"
+  },
+  {
+    "date": "2026-11-29T08:00:00-05:00",
+    "title": "MotoGP season finale at Valencia",
+    "details": "Raúl Fernández wins the last race of the year (and of the 1000cc era). Márquez takes 2nd in his final MotoGP race, and Aprilia wins its first constructors' title.",
+    "image": "images/motogp-valencia-2026.jpg"
+  }
+]
