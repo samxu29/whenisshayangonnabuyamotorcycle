@@ -1,6 +1,6 @@
 ---
 name: Moto event
-about: Submit a motorcycle event for the crew log
+about: Submit a motorcycle event for the Moto news log
 title: ""
 labels: []
 ---
