@@ -262,10 +262,8 @@
   $('addLink').href = `https://github.com/${OWNER}/${REPO}/issues/new?template=event.md`;
 
   const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  // Event badges count Shayan's bikeless streak from the day he got his MSF.
-  const BIKELESS_SINCE = new Date('2026-05-24T12:00:00');
   const since = d => {
-    const ms = Math.max(0, d - BIKELESS_SINCE);
+    const ms = Math.max(0, d - START);
     return { days: Math.floor(ms / 86400000), hours: Math.floor(ms / 3600000) % 24 };
   };
 
@@ -318,7 +316,7 @@
           <div class="when">${esc(when)}${e.by && e.by !== OWNER ? ' · posted by @' + esc(e.by) : ''}</div>
           ${e.details ? `<div class="details">${esc(e.details)}</div>` : ''}
         </div>
-        <div class="badge"><b>${t.days}d ${t.hours}h</b><span>Shayan bikeless</span></div>
+        ${e.date >= START ? `<div class="badge"><b>${t.days}d ${t.hours}h</b><span>Shayan bikeless</span></div>` : ''}
         ${pic}
       </div>`;
     }).join('');
