@@ -262,8 +262,9 @@
   $('addLink').href = `https://github.com/${OWNER}/${REPO}/issues/new?template=event.md`;
 
   const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // Each badge counts from the event's date up to now.
   const since = d => {
-    const ms = Math.max(0, d - START);
+    const ms = Math.max(0, Date.now() - d);
     return { days: Math.floor(ms / 86400000), hours: Math.floor(ms / 3600000) % 24 };
   };
 
@@ -316,12 +317,15 @@
           <div class="when">${esc(when)}${e.by && e.by !== OWNER ? ' · posted by @' + esc(e.by) : ''}</div>
           ${e.details ? `<div class="details">${esc(e.details)}</div>` : ''}
         </div>
-        ${e.date >= START ? `<div class="badge"><b>${t.days}d ${t.hours}h</b><span>Shayan bikeless</span></div>` : ''}
+        <div class="badge"><b data-t="${e.date.getTime()}">${t.days}d ${t.hours}h</b><span>Shayan bikeless</span></div>
         ${pic}
       </div>`;
     }).join('');
   }
   renderEvents();
+  setInterval(() => document.querySelectorAll('.badge b[data-t]').forEach(b => {
+    const t = since(new Date(+b.dataset.t)); b.textContent = `${t.days}d ${t.hours}h`;
+  }), 60000);
 </script>
 </body>
 </html>
