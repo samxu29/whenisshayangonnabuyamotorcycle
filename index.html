@@ -153,12 +153,6 @@
   .event .badge b { display: block; font-family: 'Anton', Impact, sans-serif; font-size: 1.1rem; font-weight: 400; color: var(--teal); }
   .event .badge span { font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
   .empty { opacity: .7; font-style: italic; }
-  .event .media { flex-basis: 100%; margin-top: .6rem; }
-  .event .pic { display: block; }
-  .event .pic img { display: block; max-width: 100%; max-height: 22rem; border-radius: 8px; object-fit: contain; }
-  .event .pic img.diagram { background: #fff; padding: .5rem; }
-  .event .credit { font-size: .65rem; opacity: .55; margin-top: .25rem; }
-  .event .credit a { color: inherit; }
   footer { position: static; margin-top: 2rem; }
   body { justify-content: flex-start; padding-top: 3rem; }
   body::after { opacity: .5; }
@@ -282,12 +276,7 @@
           if (!isNaN(parsed)) date = parsed;
           body = body.replace(m[0], '').trim();
         }
-        let image = null;
-        const md = body.match(/!\[[^\]]*\]\((\S+?)(?:\s+"[^"]*")?\)/);
-        const tag = body.match(/<img[^>]*\ssrc=["']([^"']+)["'][^>]*>/i);
-        const hit = [md, tag].filter(Boolean).sort((a, b) => a.index - b.index)[0];
-        if (hit) { image = hit[1]; body = body.replace(hit[0], '').trim(); }
-        return { date, dateOnly: false, title: i.title, details: body, image, by: i.user?.login };
+        return { date, dateOnly: false, title: i.title, details: body, by: i.user?.login };
       });
     } catch { return []; }
   }
@@ -307,10 +296,6 @@
     box.innerHTML = all.map(e => {
       const t = since(e.date);
       const when = e.dateOnly ? e.date.toLocaleDateString(undefined, { dateStyle: 'medium' }) : e.date.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
-      const safeUrl = u => /^(https:\/\/|images\/)/.test(u || '') ? u : null;
-      const img = safeUrl(e.image);
-      const credit = e.credit ? `<div class="credit">${e.creditUrl && safeUrl(e.creditUrl) ? `<a href="${esc(e.creditUrl)}" target="_blank" rel="noopener">${esc(e.credit)}</a>` : esc(e.credit)}</div>` : '';
-      const pic = img ? `<div class="media"><a class="pic" href="${esc(img)}" target="_blank" rel="noopener"><img src="${esc(img)}" alt="" loading="lazy" class="${e.diagram ? 'diagram' : ''}" onerror="this.closest('.media').remove()"></a>${credit}</div>` : '';
       return `<div class="event">
         <div class="body">
           <div class="title">${esc(e.title)}</div>
@@ -318,7 +303,6 @@
           ${e.details ? `<div class="details">${esc(e.details)}</div>` : ''}
         </div>
         <div class="badge"><b data-t="${e.date.getTime()}">${t.days}d ${t.hours}h</b><span>Shayan bikeless</span></div>
-        ${pic}
       </div>`;
     }).join('');
   }
