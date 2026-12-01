@@ -263,7 +263,7 @@
   const REPO = 'whenisshayangonnabuyamotorcycle';
   // Anyone can open an issue; it shows up once OWNER adds this label (only repo collaborators can add labels).
   const APPROVED_LABEL = 'approved';
-  $('addLink').href = `https://github.com/${OWNER}/${REPO}/issues/new?template=event.md`;
+  $('addLink').href = `https://github.com/${OWNER}/${REPO}/issues/new?template=event.yml`;
 
   const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   // Each badge counts from the event's date up to now.
@@ -278,15 +278,31 @@
       if (!r.ok) return [];
       const list = await r.json();
       return list.filter(i => !i.pull_request && (i.user?.login === OWNER || (i.labels || []).some(l => (l.name || l) === APPROVED_LABEL))).map(i => {
-        let body = (i.body || '').replace(/<!--[\s\S]*?-->/g, '').trim();
-        let date = new Date(i.created_at);
-        const m = body.match(/^date:\s*(.+)$/im);
-        if (m) {
-          const parsed = new Date(m[1].trim().replace(' ', 'T'));
-          if (!isNaN(parsed)) date = parsed;
-          body = body.replace(m[0], '').trim();
+        let body = (i.body || '').replace(/<!--[\s\S]*?-->/g, '').replace(/\r/g, '').trim();
+        let date = new Date(i.created_at), dateOnly = false;
+        // Issue form sections look like "### Date\n\n2026-11-23"; "_No response_" means left empty.
+        const section = name => {
+          const m = body.match(new RegExp('^###\\s*' + name + '\\s*\\n([\\s\\S]*?)(?=^###\\s|$(?![\\s\\S]))', 'im'));
+          if (!m) return null;
+          const v = m[1].trim();
+          return v === '_No response_' ? '' : v;
+        };
+        const parseDate = str => {
+          str = (str || '').trim();
+          if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return { d: new Date(str + 'T12:00:00'), only: true };
+          const d = new Date(str.replace(' ', 'T'));
+          return isNaN(d) ? null : { d, only: false };
+        };
+        let dateStr = section('Date'), details = section('Details');
+        if (dateStr === null && details === null) {
+          // Older free-form issues: optional "date: ..." line, rest is details.
+          const m = body.match(/^date:\s*(.+)$/im);
+          if (m) { dateStr = m[1]; body = body.replace(m[0], '').trim(); }
+          details = body;
         }
-        return { date, dateOnly: false, title: i.title, details: body, by: i.user?.login };
+        const p = parseDate(dateStr);
+        if (p) { date = p.d; dateOnly = p.only; }
+        return { date, dateOnly, title: i.title, details: details || '', by: i.user?.login };
       });
     } catch { return []; }
   }
