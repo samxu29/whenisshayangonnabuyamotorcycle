@@ -1,6 +1,5 @@
 name: Moto event
 description: Submit a motorcycle event for the Moto news timeline
-title: ""
 body:
   - type: markdown
     attributes:
