@@ -14,8 +14,9 @@ concurrency:
 
 jobs:
   review:
-    # The repo owner's own events already show without a label.
-    if: github.event.issue.user.login != github.repository_owner
+    # The repo owner's own events show without a label, except ones the website's
+    # submit form created under the owner's account (marked with <!-- via-site -->).
+    if: github.event.issue.user.login != github.repository_owner || contains(github.event.issue.body, '<!-- via-site -->')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/github-script@v7
